@@ -1,4 +1,5 @@
 import streamlit as st
+from langchain_gigachat.chat_models import GigaChat
 
 st.set_page_config(
 page_title="MedExplain",
@@ -138,20 +139,35 @@ mode = st.radio(
 "LLM + медицинская база знаний"
 ]
 )
+# ... (ваши поля ввода name, value, unit, reference, mode) ...
 
 if st.button("💜 Объяснить результат"):
-    #   
     if name and value and unit and reference:
-        #   
         st.success("Данные готовы к обработке!")
-
         st.write("Показатель:", name)
         st.write("Значение:", value, unit)
         st.write("Референс:", reference)
         st.write("Режим:", mode)
 
-else:
+    # --- НАЧАЛО БЛОКА GIGACHAT ---
+    giga = GigaChat(
+    credentials="MDFhMjI2NmItMzcxMi03ZjE2LTg3MWQtNzE2MWNhNzI3NzE3OmQ4NWQ1ZTA3LTBlZjMtNGZmMC1iNzk5LTMxOTljZDA4NGIyOQ==", # <-- ВСТАВЬТЕ СЮДА ВАШ КЛЮЧ
+    verify_ssl_certs=False,
+    model="GigaChat-2",
+    )
 
+    prompt = f"Объясни простым языком результат анализа: {name} = {value} {unit}. Референсный интервал: {reference}. Что это значит для пациента?"
+
+    with st.spinner("ИИ думает..."):
+        try:
+            response = giga.invoke(prompt)
+            st.markdown("### 🤖 Объяснение ИИ:")
+            st.success(response.content)
+        except Exception as e:
+            st.error(f"Ошибка ИИ: {e}")
+    # --- КОНЕЦ БЛОКА GIGACHAT ---
+
+else:
     st.warning("Заполните все поля.")
 
 st.divider()
