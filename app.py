@@ -151,7 +151,7 @@ if st.button("💜 Объяснить результат"):
 
     # --- НАЧАЛО БЛОКА GIGACHAT ---
     giga = GigaChat(
-    credentials="MDFhMjI2NmItMzcxMi03ZjE2LTg3MWQtNzE2MWNhNzI3NzE3OmQ4NWQ1ZTA3LTBlZjMtNGZmMC1iNzk5LTMxOTljZDA4NGIyOQ==", # <-- ВСТАВЬТЕ СЮДА ВАШ КЛЮЧ
+    credentials=st.secrets["GIGA_KEY"], # <-- ВСТАВЬТЕ СЮДА ВАШ КЛЮЧ
     verify_ssl_certs=False,
     model="GigaChat-2",
     )
